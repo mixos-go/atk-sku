@@ -81,7 +81,7 @@ Perintah tersebut hanya menghapus paket Electron yang tidak lengkap dan mengundu
 
 Installer memakai NSIS per-user dengan `electron-updater`. Saat aplikasi terpasang dari GitHub Release dan rilis baru tersedia, aplikasi mengunduh file update beserta blockmap secara otomatis. Update dipasang saat aplikasi ditutup; pengguna tidak perlu mengunduh dan memasang ulang secara manual. Naikkan `version` di `package.json` untuk setiap rilis, misalnya `1.1.1` menjadi `1.1.2`, lalu push tag `v1.1.2`.
 
-Konfigurasi `publish` saat ini mengarah ke `Mixosgo/label-qr-generator`. Jika nama repository GitHub berbeda, ubah `owner` dan `repo` di `package.json` sebelum rilis pertama. Workflow `.github/workflows/release.yml` menjalankan `npm ci`, membuat installer `.exe`, portable `.exe`, file `latest.yml`, dan blockmap, lalu menerbitkannya ke GitHub Release memakai `GITHUB_TOKEN` bawaan Actions.
+Konfigurasi `publish` saat ini mengarah ke `mixos-go/atk-sku`. Jika nama repository GitHub berbeda, ubah `owner` dan `repo` di `package.json` sebelum rilis pertama. Workflow `.github/workflows/release.yml` menjalankan `npm ci`, membuat installer `.exe`, portable `.exe`, file `latest.yml`, dan blockmap, lalu menerbitkannya ke GitHub Release memakai `GITHUB_TOKEN` bawaan Actions.
 
 ### Template SKU
 

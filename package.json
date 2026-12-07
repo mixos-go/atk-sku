@@ -39,7 +39,9 @@
       "target": [
         "nsis",
         "portable"
-      ]
+      ],
+      "signAndEditExecutable": false,
+      "signDlls": false
     },
     "nsis": {
       "oneClick": true,
@@ -50,8 +52,8 @@
     },
     "publish": {
       "provider": "github",
-      "owner": "Mixosgo",
-      "repo": "label-qr-generator",
+      "owner": "mixos-go",
+      "repo": "atk-sku",
       "releaseType": "release"
     }
   }
