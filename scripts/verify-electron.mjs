@@ -13,8 +13,10 @@ if (!fs.existsSync(pathFile)) {
 }
 
 const relativeBinary = fs.readFileSync(pathFile, 'utf8').trim();
-const binaryBase = path.resolve(electronDir, 'dist', relativeBinary);
-const binary = process.platform === 'win32' ? `${binaryBase}.exe` : binaryBase;
+let binary = path.resolve(electronDir, 'dist', relativeBinary);
+if (process.platform === 'win32' && !binary.toLowerCase().endsWith('.exe')) {
+  binary = `${binary}.exe`;
+}
 if (!relativeBinary || !fs.existsSync(binary)) {
   throw new Error(
     `Binary Electron tidak lengkap (${binary}). Jalankan "npm run repair-electron".`
