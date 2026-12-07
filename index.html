@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ATK-sku (QR) · TSC DA210</title>
+<script>/* tema awal sebelum render, supaya tidak berkedip */
+(function(){var t;try{t=(JSON.parse(localStorage.getItem('lq.v1')||'{}')).theme}catch(e){}
+if(!t)t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.setAttribute('data-theme',t)})();</script>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/screens.css">
+<link rel="stylesheet" href="css/label.css">
+<link rel="stylesheet" href="css/desk.css">
+<style id="pg"></style>
+</head>
+<body>
+<div class="phone">
+  <main class="page" id="page"></main>
+  <div class="fade"></div>
+  <div class="cta" id="cta" hidden></div>
+  <nav class="nav" id="dock" aria-label="Navigasi utama"></nav>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+<div id="printRoot" aria-hidden="true"></div>
+<script src="js/core/utils.js"></script>
+<script src="js/core/state.js"></script>
+<script src="js/core/icons.js"></script>
+<script src="js/core/toast.js"></script>
+<script src="js/core/router.js"></script>
+<script src="js/lib/qr.js"></script>
+<script src="js/lib/label.js"></script>
+<script src="js/lib/tspl.js"></script>
+<script src="js/lib/agent.js"></script>
+<script src="js/lib/calc.js"></script>
+<script src="js/lib/xlsx.js"></script>
+<script src="js/screens/ui.js"></script>
+<script src="js/screens/input.js"></script>
+<script src="js/screens/settings.js"></script>
+<script src="js/screens/preview.js"></script>
+<script src="js/screens/guide.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

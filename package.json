@@ -1,0 +1,58 @@
+{
+  "name": "atk-sku-qr",
+  "productName": "ATK-sku (QR)",
+  "version": "1.1.1",
+  "description": "Pembuat dan pencetak label QR SKU untuk TSC DA210",
+  "author": "Mixosgo",
+  "main": "desktop/main.js",
+  "scripts": {
+    "postinstall": "node scripts/verify-electron.mjs",
+    "repair-electron": "node scripts/repair-electron.mjs",
+    "start": "electron .",
+    "dist": "electron-builder --win",
+    "release": "electron-builder --win --publish always"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "electron": "33.4.11",
+    "electron-builder": "^25.1.8"
+  },
+  "dependencies": {
+    "electron-updater": "^6.3.9"
+  },
+  "build": {
+    "appId": "id.atk.skuqr",
+    "productName": "ATK-sku (QR)",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "index.html",
+      "css/**",
+      "js/**",
+      "desktop/**",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "differentialPackage": true,
+      "createDesktopShortcut": true,
+      "runAfterFinish": true
+    },
+    "publish": {
+      "provider": "github",
+      "owner": "Mixosgo",
+      "repo": "label-qr-generator",
+      "releaseType": "release"
+    }
+  }
+}

@@ -1,0 +1,125 @@
+/* Komponen reusable. Tiga lapisan 3D tipis:
+   DATAR  : kartu, daftar, tile. Hanya ring 1px          (--elev-flat)
+   TIMBUL : yang bisa disentuh. Gradasi + highlight       (--elev-raised / --elev-btn)
+   CEKUNG : wadah yang diisi. Hanya bayangan dalam        (--elev-well)
+   Semua warna dan bayangan datang dari tokens.css. */
+
+/* ===== Icon ===== */
+.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.i-sm{width:16px;height:16px}
+
+/* ===== DATAR: card, tile, list ===== */
+.card,.tile{background:var(--s1);border:0;box-shadow:var(--elev-flat)}
+.card{border-radius:var(--r-card);padding:16px}
+.tile{display:block;text-align:start;border-radius:var(--r-tile);padding:16px;transition:transform .2s}
+.tile:active{transform:scale(.97)}
+.tile b{display:block;font-size:28px;letter-spacing:-.02em;margin-top:8px}
+.tile--sm b{font-size:20px}
+.todo{display:flex;flex-direction:column;gap:4px;padding:20px}
+.todo__big{font-size:36px;letter-spacing:-.02em;line-height:1.1}
+.todo .btn{margin-top:16px}
+.list>*+*{border-top:1px solid var(--ring)}
+.list.card{padding:4px 16px}
+.item{display:flex;gap:12px;align-items:center;padding:12px 0;width:100%;text-align:start}
+.item--top{align-items:flex-start}
+.item--block{display:block}
+
+/* ===== Icon box ===== */
+.ico{width:36px;height:36px;border-radius:var(--r-btn);display:grid;place-items:center;flex:none;font-weight:700}
+.ico--flat{background:var(--s2);color:var(--tx)}
+.ico--ch{background:color-mix(in srgb,var(--c) 16%,transparent);color:var(--c)}
+.sico{width:40px;height:40px;border-radius:var(--r-btn);display:grid;place-items:center;flex:none;color:var(--tx);
+  background:var(--raise);box-shadow:var(--elev-raised)}
+.sval{font-size:12px;color:var(--mut);white-space:nowrap}
+
+/* ===== TIMBUL: button, icon button, chip ===== */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:44px;padding:8px 16px;border-radius:var(--r-btn);
+  background:var(--btn-g);color:var(--on-ac);font-weight:600;font-size:13px;
+  box-shadow:var(--elev-btn);transition:transform .08s,box-shadow .08s;
+}
+.btn:active{transform:translateY(1px);box-shadow:inset 0 1px 3px rgba(0,0,0,.3)}
+.btn--block{width:100%}
+.btn--sec{background:var(--raise);color:var(--tx);box-shadow:var(--elev-raised)}
+.btn--danger{background:linear-gradient(var(--bad),color-mix(in srgb,var(--bad) 82%,#000))}
+.btn:disabled{opacity:.45;pointer-events:none}
+.copy{display:inline-flex;align-items:center;gap:8px;min-height:32px;color:var(--ac);font-weight:600;font-size:12px}
+
+.ibtn{width:44px;height:44px;border-radius:var(--r-icon);display:grid;place-items:center;position:relative;
+  background:var(--raise);box-shadow:var(--elev-raised)}
+
+.chip{flex:none;padding:8px 16px;border-radius:var(--r-pill);color:var(--mut);font-size:13px;font-weight:500;
+  background:var(--raise);box-shadow:var(--elev-raised);transition:all .25s}
+.chip.on{background:var(--btn-g);color:var(--on-ac);box-shadow:var(--elev-btn)}
+
+.av{width:42px;height:42px;border-radius:var(--r-icon);background:var(--acd);color:var(--ac);display:grid;place-items:center;font-weight:700;flex:none}
+
+/* ===== Badge ===== */
+.pill-st{font-size:11px;font-weight:600;padding:4px 8px;border-radius:var(--r-pill);background:color-mix(in srgb,var(--c) 16%,transparent);color:var(--c)}
+.mini{display:inline-block;width:8px;height:8px;border-radius:50%;margin-inline-end:3px}
+.wchip{font-size:11px;font-weight:600;padding:4px 8px;border-radius:8px;background:color-mix(in srgb,var(--warn) 16%,transparent);color:var(--warn);margin-top:8px}
+
+/* ===== CEKUNG: progress bar ===== */
+.bar{height:10px;border-radius:8px;background:var(--well);box-shadow:var(--elev-well);overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;min-width:10px;border-radius:8px;background:var(--ac);transition:width .6s cubic-bezier(.3,1,.4,1)}
+.bar.is-low i{background:var(--warn)}
+
+/* ===== Switch ===== */
+.sw{position:relative;width:54px;height:30px;flex:none}
+.sw--top{margin-top:2px}
+.sw input{position:absolute;inset:-9px -6px;opacity:0;margin:0;cursor:pointer}
+.knob{position:absolute;inset:0;border-radius:16px;background:var(--sw-off);box-shadow:var(--elev-raised);pointer-events:none;transition:background .25s}
+.knob::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:24px;height:24px;border-radius:50%;background:var(--knob);box-shadow:var(--elev-knob);
+  transition:transform .38s cubic-bezier(.3,1.35,.4,1),width .18s ease-out}
+.sw input:checked+.knob{background:var(--sw-g);box-shadow:var(--elev-btn)}
+.sw input:checked+.knob::after{transform:translateX(24px)}
+.sw input:active+.knob::after{width:30px}
+.sw input:checked:active+.knob::after{transform:translateX(18px)}
+
+
+/* ===== Dock (navigasi bawah) ===== */
+.nav{
+  position:absolute;left:16px;right:16px;bottom:16px;height:64px;padding:8px;z-index:6;
+  display:grid;grid-template-columns:repeat(5,1fr);
+  background:var(--dock-bg);border-radius:var(--r-pill);box-shadow:var(--elev-dock);
+  transition:grid-template-columns .55s cubic-bezier(.3,1.15,.4,1);
+}
+.pill{position:absolute;top:6px;bottom:6px;left:0;width:0;border-radius:var(--r-pill);background:var(--dock-pill);box-shadow:var(--elev-well)}
+.tab{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:8px;color:var(--mut);overflow:hidden;white-space:nowrap;border-radius:var(--r-pill);transition:color .3s}
+.tab .lbl{max-width:0;opacity:0;font-size:13px;font-weight:600;transition:max-width .5s cubic-bezier(.3,1.15,.4,1),opacity .3s}
+.tab.on{color:var(--ac)}
+.tab.on .lbl{max-width:70px;opacity:1}
+/* Badge hitung: satu komponen untuk dock dan lonceng. Cincin = warna latar, supaya tampak terpotong dari ikon. */
+.bdg{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 4px;border-radius:8px;background:var(--bad);color:#fff;font-size:11px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.bdg[hidden]{display:none}
+.bdg--abs{position:absolute;top:-5px;inset-inline-end:-5px;box-shadow:0 0 0 2px var(--ring,var(--s1))}
+.tab .bdg{position:absolute;top:6px;inset-inline-end:calc(50% - 21px);box-shadow:0 0 0 2px var(--dock-ring);transition:background .3s,color .3s}
+.tab.on .bdg{position:static;box-shadow:none;background:var(--acd);color:var(--ac)}
+
+/* ===== Toast ===== */
+.toast{position:absolute;left:50%;bottom:92px;transform:translate(-50%,16px);background:var(--tx);color:var(--bg);padding:12px 16px;border-radius:var(--r-icon);font-size:13px;font-weight:600;opacity:0;pointer-events:none;transition:all .3s;z-index:9;white-space:nowrap}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+.nw{white-space:nowrap}
+
+/* Pemisah antar potongan data = jarak, bukan titik */
+.meta{display:inline-flex;flex-wrap:wrap;align-items:baseline;column-gap:12px;row-gap:2px}
+.pill-tag{font-size:12px;font-weight:600;padding:4px 12px;border-radius:999px;background:var(--acd);color:var(--ac);flex:none}
+
+/* Kartu scan/cari resi milik dock: muncul di belakang kapsul dock, menyembul di atasnya */
+
+/* Dock netral di kedua tema; biru hanya untuk tab aktif dan tombol scan */
+.tab{color:var(--mut)}
+.tab.on{color:#fff}
+.tab.on .bdg{background:rgba(255,255,255,.22);color:#fff}
+.pill{background:var(--btn-g);box-shadow:inset 0 1px 0 var(--btn-hi),inset 0 0 0 1px var(--ring)}
+
+/* Badge channel bentuk kunci: logo (kotak membulat) + batang nama */
+
+/* Pemisah tipis semi-transparan antar ikon dock (disembunyikan di sekitar tab aktif) */
+.nav{--sep:rgba(255,255,255,.12)}
+html[data-theme=light] .nav{--sep:rgba(16,24,40,.1)}
+.tab:not(:nth-of-type(1))::before{content:"";position:absolute;inset-inline-start:0;top:50%;width:1px;height:24px;margin-top:-12px;background:var(--sep);transition:opacity .2s}
+.tab.on::before,.tab.on+.tab::before{opacity:0}
+

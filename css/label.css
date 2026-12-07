@@ -1,0 +1,23 @@
+/* Label fisik. Satuan mm/pt, selalu hitam di atas putih (tidak ikut tema). Dipakai layar preview DAN cetak. */
+.sh{position:relative;background:#fff;color:#000}
+.sr{display:flex;align-items:stretch}
+.lb{display:flex;align-items:center;gap:1mm;padding:0 1mm;overflow:hidden;flex:none;background:#fff;color:#000}
+.qc{display:flex;flex-direction:column;align-items:center;flex:none}
+.qc svg{display:block;shape-rendering:crispEdges}
+.qc svg text{shape-rendering:geometricPrecision}
+.no{display:block;font:700 5pt Arial,Helvetica,sans-serif;color:#000;text-align:center;white-space:nowrap}
+.sk{flex:1;min-width:0;font:700 6.5pt/1.15 Arial,Helvetica,sans-serif;white-space:nowrap;overflow:hidden;color:#000}
+#printRoot{display:none}
+.pgr{position:relative;overflow:hidden;break-inside:avoid}
+.rt{position:absolute;left:0;top:0;transform-origin:0 0}
+.tst{box-sizing:border-box;border:.3mm solid #000;flex-direction:column;justify-content:center;gap:0;font:700 7pt/1.2 Arial,Helvetica,sans-serif}
+.tst span{font-weight:400;font-size:5.5pt}
+@media print{
+  html,body{margin:0!important;padding:0!important;height:auto!important;display:block!important;background:#fff!important}
+  .phone{display:none!important}
+  #printRoot{display:block}
+  .pgr{break-after:page;page-break-after:always}
+  .pgr:last-child{break-after:auto;page-break-after:auto}
+  .sr.brk{break-after:page}
+  .sr.brk:last-child{break-after:auto}
+}
