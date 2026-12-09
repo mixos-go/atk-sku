@@ -8,7 +8,7 @@ Untuk AI atau pengembang lain yang melanjutkan proyek ini. Bahasa desain sama de
 2. Mobile dulu (satu kolom, maks. 430 px). Di desktop tampil sebagai frame ponsel.
 3. Semua warna, bayangan, radius dari token. Tidak ada hex di CSS layar. Pengecualian: **label fisik** (`label.css`) selalu hitam-putih.
 4. Angka penting selalu bisa dicek: kartu kalkulasi di Settings, ringkasan di Cetak, angka driver di Panduan semuanya dihitung dari `LQ.S.cfg`.
-5. Jujur soal batas: yang belum diuji ditandai (pill "Belum diuji"), bukan disembunyikan.
+5. Jujur soal batas: yang belum diuji ditandai (pill "Teruji di DA210" untuk TSPL, "belum diuji ulang" untuk peramban), bukan disembunyikan.
 6. Aksi destruktif bisa Urungkan (toast dengan tombol), bukan dialog konfirmasi.
 
 ## 2. Token dan skala
@@ -80,12 +80,12 @@ kelompok 2
 CTA (LQ.cta) : satu tombol utama (+ satu sekunder maksimal)
 ```
 
-Layar adalah fungsi `LQ.screens.nama = function (el) { el.innerHTML = ...; bind }`. Pembaruan kecil (kartu kalkulasi, status baris) mengganti `innerHTML` bagian itu saja, bukan seluruh layar, supaya fokus input tidak hilang.
+Layar adalah fungsi `nama(el)` di `src/js/app.js` yang mengisi `el.innerHTML`; aksi memakai `data-act` dan registri `ACT`. Pembaruan kecil (kartu kalkulasi, status baris) mengganti `innerHTML` bagian itu saja, bukan seluruh layar, supaya fokus input tidak hilang.
 
 ## 6. State dan rute
 
 - Satu objek `LQ.S`: `skus[]`, `cfg{}`, `printers[]`, `printer`, `theme`. Simpan dengan `LQ.save()` (localStorage `lq.v1`, selalu try/catch).
-- Rute hash `#input #settings #preview #guide`. Tab baru: tambah entri di `TABS` (`router.js`), ubah `grid-template-columns` di `screens.css` dan pembagi di `mark()`.
+- Rute hash `#sku #print #settings #guide`. Rute baru: tambah entri di `NAV`, `TITLES`, dan `SCREENS` (`app.js`).
 - Field konfigurasi: atribut `data-k="kunci"` + `LQ.ui.bind(root, callback)`; nilai angka dijepit ke `min/max`.
 
 ## 7. Label fisik (aturan cetak)
@@ -103,11 +103,11 @@ Bahasa Indonesia, kalimat pendek, kata kerja di depan ("Tempel", "Tambah ke daft
 
 ## 9. Menambah layar
 
-1. Buat `js/screens/nama.js` dengan `LQ.screens.nama = function (el) {...}`; mulai dengan `LQ.ui.head(...)`.
-2. Daftarkan `<script>` di `index.html` (sebelum `main.js`) dan entri di `TABS` bila perlu tab.
-3. Pakai hanya kelas dari katalog; jika butuh pola baru, tambahkan ke `screens.css` dengan token, dan catat di tabel ini.
-4. Aksi utama lewat `LQ.cta`; aksi merusak lewat pola Urungkan (`snap` di `input.js`).
-5. Jalankan `node scripts/build-single.mjs` dan uji di lebar 412 px (gelap dan terang).
+1. Tulis fungsi layar di `src/js/app.js`, daftarkan di `SCREENS`, `NAV`, `TITLES`.
+2. Pakai kelas dari `src/css/app.css`; pola baru ditambahkan di sana dengan token, dan dicatat di tabel katalog.
+3. Aksi lewat `data-act` + `ACT`; aksi merusak lewat `snap()` (toast Urungkan).
+4. Warna hanya dari token. `palette.css` mengisi nilai hangat dengan nama token OMS yang sama; `--brand` (#ED1E24) hanya untuk logo dan penanda nav aktif.
+5. Jalankan `node scripts/build-single.mjs` dan uji di lebar 390 px dan 1280 px (gelap dan terang).
 
 ## 10. Jangan
 

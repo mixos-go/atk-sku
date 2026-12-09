@@ -14,10 +14,14 @@
 .tst span{font-weight:400;font-size:5.5pt}
 @media print{
   html,body{margin:0!important;padding:0!important;height:auto!important;display:block!important;background:#fff!important}
-  .phone{display:none!important}
+  .app,.toast{display:none!important}
   #printRoot{display:block}
   .pgr{break-after:page;page-break-after:always}
   .pgr:last-child{break-after:auto;page-break-after:auto}
   .sr.brk{break-after:page}
   .sr.brk:last-child{break-after:auto}
 }
+
+/* garis bantu label di layar (tidak tercetak) */
+.paper.guides .lb{outline:.2mm dashed #9aa3ad}
+.paper .sr+.sr{margin-top:1.5mm}

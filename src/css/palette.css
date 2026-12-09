@@ -1,0 +1,39 @@
+/* Palet hangat: selaras dengan logo merah #ED1E24, tapi merah hanya sentuhan.
+   Nama token SAMA dengan tokens.css; hanya nilainya yang berbeda. Untuk dipakai di source, ganti nilai di sumber token OMS.
+   Netral hangat (krem / arang) = tenang dan bersih. Aksen teal-pinus = pasangan komplementer merah. Amber = hangat. */
+:root{
+  --brand:#ED1E24;
+  --bg:#131110; --s1:#1B1917; --s2:#25221F; --line:#2E2A26;
+  --tx:#F2EDE6; --mut:#A39A8E;
+  --ac:#86CCC2; --acd:#1D3532;
+  --ok:#9BCB8A; --warn:#E9B65C; --bad:#F2877F; --cy:#8EC5D6;
+  --bad-bg:#3A1F1C; --warn-bg:#3A2E17;
+  --hi:rgba(255,248,238,.08); --lo:rgba(0,0,0,.6); --sh:rgba(0,0,0,.35); --ring:rgba(255,248,238,.07);
+  --well:#0F0E0D; --well-in:rgba(0,0,0,.7); --btn-hi:rgba(255,255,255,.3);
+  --off:#38332E; --dock-pill:#131110; --dock-ring:#2E2A26;
+  --raise:linear-gradient(#2B2824,#221F1C);
+  --btn-g:linear-gradient(#3A8A82,#2B6F69); --sw-g:linear-gradient(#3A8A82,#2B6F69);
+  --sw-off:linear-gradient(#3A352F,#2E2A25);
+  --knob:linear-gradient(#F4F0EA,#CFC8BE);
+  --dock-bg:linear-gradient(#2A2723,#1E1B19);
+  --panel:#1B1917; --panel-tx:#F2EDE6; --panel-mut:#A39A8E;
+}
+html[data-theme=light]{
+  --bg:#F7F4EF; --s1:#FFFEFC; --s2:#EEE9E1; --line:#E2DBD0;
+  --tx:#1F1B17; --mut:#6A6258;
+  --ac:#2A6F69; --acd:#DDEBE8;
+  --ok:#4A7F3A; --warn:#A8670F; --bad:#C42B28; --cy:#2B7488;
+  --bad-bg:#FBE4E1; --warn-bg:#FBEBCF;
+  --hi:rgba(255,255,255,.95); --lo:rgba(60,40,20,.12); --sh:rgba(60,40,20,.14); --ring:rgba(60,40,20,.08);
+  --well:#EBE5DB; --well-in:rgba(60,40,20,.2); --btn-hi:rgba(255,255,255,.3);
+  --off:#D8D0C4; --dock-pill:#EBE5DB; --dock-ring:#EEE9E1;
+  --raise:linear-gradient(#FFFFFF,#F1ECE4);
+  --btn-g:linear-gradient(#348079,#27675F); --sw-g:linear-gradient(#348079,#27675F);
+  --sw-off:linear-gradient(#DDD5C9,#CEC5B7);
+  --knob:linear-gradient(#FFFFFF,#F4F0EA);
+  --dock-bg:linear-gradient(#FFFFFF,#F1ECE4);
+  --panel:#FFFEFC; --panel-tx:#1F1B17; --panel-mut:#6A6258;
+}
+/* sentuhan merah merek: hanya penanda item aktif */
+.nav-i.on{position:relative}
+@media(max-width:959px){.nav-i.on::before{inset-inline-start:auto;top:0;bottom:auto;left:24px;right:24px;width:auto;height:3px;border-radius:0 0 3px 3px}}

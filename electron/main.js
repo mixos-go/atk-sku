@@ -31,10 +31,11 @@ function createWindow() {
   Menu.setApplicationMenu(null);
   win = new BrowserWindow({
     width: 1280, height: 820, minWidth: 1000, minHeight: 640,
-    title: 'ATK-sku (QR)', backgroundColor: '#0b0c0f', autoHideMenuBar: true,
+    title: 'ATK-sku (QR)', backgroundColor: '#131110', autoHideMenuBar: true,
+    icon: path.join(__dirname, '..', 'build', 'icon.png'),
     webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false, sandbox: true }
   });
-  win.loadFile(path.join(__dirname, '..', 'index.html'));
+  win.loadFile(path.join(__dirname, '..', 'src', 'index.html'));
   win.webContents.setWindowOpenHandler(({ url }) => { if (/^https?:/.test(url)) shell.openExternal(url); return { action: 'deny' }; });
   win.webContents.on('will-navigate', (e, url) => { if (!url.startsWith('file:')) e.preventDefault(); });
   win.on('closed', () => { win = null; });
@@ -45,6 +46,7 @@ async function printerNames() {
   return list.map((p) => p.name);
 }
 ipcMain.handle('lq:printers', () => printerNames());
+ipcMain.handle('lq:install-update', () => { autoUpdater.quitAndInstall(false, true); return true; });
 ipcMain.handle('lq:app-info', () => ({ version: app.getVersion(), author: 'Mixosgo' }));
 
 /* Kirim byte mentah ke antrean printer. Windows: winspool lewat PowerShell (raw-print.ps1). Linux/macOS: lp -o raw. */

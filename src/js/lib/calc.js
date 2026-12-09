@@ -1,4 +1,5 @@
-/* Perhitungan ukuran cetak. BELUM diuji di printer: semua angka adalah titik awal, lalu dikoreksi lewat Geser kanan/bawah. */
+/* Perhitungan ukuran cetak. Cetak langsung TSPL sudah teruji di TSC DA210; jalur peramban belum diuji ulang.
+   Angka adalah titik awal, dikoreksi lewat Geser kanan/bawah. */
 (function () {
   'use strict';
   LQ.calc = function (cfg, P) {
