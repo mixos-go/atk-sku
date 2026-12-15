@@ -8,10 +8,39 @@
     var mod = Math.max(1, Math.floor(avail * dpmm / (n + 2)));       // quiet zone 1 modul tiap sisi
     return { mod: mod, side: (n + 2) * mod / dpmm, strip: strip };
   }
+  /* ---- Barcode batang (Code 128) ----
+     Satu label = teks SKU di atas, batang di bawah, tanpa nomor urut. Geometri dalam dot printer; modul 1-3 dot (bilangan bulat).
+     Quiet zone 10 modul + 3 dot tiap sisi. Bila tidak muat di lebar label, SKU jatuh kembali ke QR (dicatat di P.fallback). */
+  var QZ = 10, QPAD = 3, BMAX = 10.5;
+  function barGeo(cfg, n) {
+    var d = cfg.dpi / 25.4, W = Math.round(cfg.w * d), H = Math.round(cfg.h * d), mod;
+    for (mod = 3; mod >= 1; mod--) if (n * mod + 2 * (QZ * mod + QPAD) <= W) {
+      var top = Math.round(H * 0.43), bot = Math.round(H * 0.1);
+      return { mod: mod, W: W, H: H, x: Math.round((W - n * mod) / 2), top: top, bh: H - top - bot };
+    }
+    return null;
+  }
+  function wantKind(sku, cfg) {
+    var m = cfg.code || 'mix';
+    return m === 'bar' ? 'bar' : m === 'qr' ? 'qr' : (LQ.S.bar && LQ.S.bar[sku] ? 'bar' : 'qr');
+  }
+  function barFor(sku, cfg) { var e = LQ.code128(sku), g = e && barGeo(cfg, e.n); return g ? { e: e, g: g } : null; }
+  function fitBar(P, cfg) {                       // satu ukuran huruf untuk semua label batang: terbesar yang muat satu baris
+    var items = P.items.filter(function (it) { return it.kind === 'bar'; });
+    if (!items.length) return;
+    var c = document.createElement('canvas').getContext('2d'), g = items[0].b.g, maxPt = Math.min(BMAX, (g.top - 10) * 72 / cfg.dpi), fs, px;
+    for (fs = maxPt; fs >= 5; fs -= FSTEP) {
+      px = fs / 72 * cfg.dpi; c.font = 'bold ' + px + 'px Arial, Helvetica, sans-serif';
+      if (items.every(function (it) { return c.measureText(it.sku).width <= g.W - 16; })) { P.barFs = Math.round(fs * 4) / 4; return; }
+    }
+    P.barFs = 5;
+  }
   /* Teks SKU: satu ukuran huruf untuk semua label (terbesar yang muat), tiap SKU dipecah di tanda hubung
      sehingga susunan konsisten antar label (awalan sama di baris atas). Dipakai sama persis oleh preview, cetak browser, dan TSPL. */
   var FMIN = 5, FSTEP = 0.25, MAXL = 3;
   function fit(P, cfg) {
+    var qi = P.items.filter(function (it) { return it.kind !== 'bar'; });
+    if (!qi.length) { P.fs = +cfg.fmx || 8; P.cut = false; return; }
     var d = cfg.dpi / 25.4, W = (cfg.w - 3 - P.boxW - 0.3) * d, H = (cfg.h - 1) * d, mul = cfg.dup ? 2 : 1;
     var c = document.createElement('canvas').getContext('2d'), fmx = Math.max(FMIN, +cfg.fmx || 8), fs, px, ok;
     function mw(t) { c.font = 'bold ' + px + 'px Arial, Helvetica, sans-serif'; return c.measureText(t).width; }
@@ -33,27 +62,31 @@
     for (fs = fmx; fs >= FMIN - 1e-6; fs -= FSTEP) {
       px = fs / 72 * cfg.dpi;
       var maxL = Math.max(1, Math.min(MAXL, Math.floor(H / (px * 1.15 * mul))));
-      ok = P.items.every(function (it) {
+      ok = qi.every(function (it) {
         var l, r; for (l = 1; l <= maxL; l++) { r = split(it.sku, l); if (r) { it.lines = r; return true; } } return false;
       });
       if (ok) { P.fs = Math.round(fs * 4) / 4; P.cut = false; return; }
     }
     P.fs = FMIN; px = FMIN / 72 * cfg.dpi; P.cut = true;
-    P.items.forEach(function (it) {
+    qi.forEach(function (it) {
       var l, r; for (l = 1; l <= MAXL && !r; l++) r = split(it.sku, l);
       it.lines = r || hard(it.sku);
     });
   }
   function prep(list, cfg) {
-    var items = [], bad = [], boxW = 0, minMod = 99;
+    var items = [], bad = [], fallback = [], boxW = 0, minMod = 99, barMin = 99;
     list.forEach(function (s, i) {
+      var kind = wantKind(s, cfg), b = null;
+      if (kind === 'bar') { b = barFor(s, cfg); if (!b) { if (s) fallback.push({ no: i + 1, sku: s }); kind = 'qr'; } }
+      if (kind === 'bar') { items.push({ no: i + 1, sku: s, kind: 'bar', b: b }); barMin = Math.min(barMin, b.g.mod); return; }
       var q = s ? LQ.qr(s, { level: 'H', minV: 3 }) : null;
       if (!q) { bad.push({ no: i + 1, sku: s }); return; }
-      var g = geo(cfg, q.n); items.push({ no: i + 1, sku: s, q: q, g: g });
+      var g = geo(cfg, q.n); items.push({ no: i + 1, sku: s, kind: 'qr', q: q, g: g });
       boxW = Math.max(boxW, g.side); minMod = Math.min(minMod, g.mod);
     });
-    var P = { items: items, bad: bad, boxW: boxW, minMod: items.length ? minMod : 0, fs: cfg.fmx || 8, cut: false };
-    if (items.length) fit(P, cfg);
+    var nQr = items.filter(function (it) { return it.kind === 'qr'; }).length;
+    var P = { items: items, bad: bad, fallback: fallback, boxW: boxW, minMod: nQr ? minMod : 0, barMin: items.length > nQr ? barMin : 0, nQr: nQr, nBar: items.length - nQr, fs: cfg.fmx || 8, cut: false };
+    if (items.length) { fit(P, cfg); fitBar(P, cfg); }
     return P;
   }
   function svg(it, cfg) {
@@ -66,7 +99,18 @@
     }
     return '<svg style="width:' + it.g.side + 'mm;height:' + it.g.side + 'mm" viewBox="0 0 ' + s + ' ' + s + '" xmlns="http://www.w3.org/2000/svg"><path fill="#000" d="' + d + '"/>' + lg + '</svg>';
   }
+  function barSvg(it, cfg) {
+    var b = it.b, d = cfg.dpi / 25.4, m = b.e.mods, p = '', i = 0, j;
+    while (i < m.length) { if (m[i] === '1') { j = i; while (j < m.length && m[j] === '1') j++; p += 'M' + i + ' 0h' + (j - i) + 'v1h-' + (j - i) + 'z'; i = j; } else i++; }
+    return '<svg style="width:' + (b.e.n * b.g.mod / d) + 'mm;height:' + (b.g.bh / d) + 'mm" viewBox="0 0 ' + b.e.n + ' 1" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><path fill="#000" d="' + p + '"/></svg>';
+  }
+  function barLabelHTML(it, cfg, P) {
+    var g = it.b.g, d = cfg.dpi / 25.4;
+    return '<div class="lb lb--bar" style="width:' + cfg.w + 'mm;height:' + cfg.h + 'mm"><div class="bt" style="height:' + (g.top / d) + 'mm;font-size:' + P.barFs + 'pt">' + LQ.esc(it.sku) + '</div>' +
+      '<div class="bb" style="left:' + (g.x / d) + 'mm;top:' + (g.top / d) + 'mm">' + barSvg(it, cfg) + '</div></div>';
+  }
   function labelHTML(it, cfg, P) {
+    if (it.kind === 'bar') return barLabelHTML(it, cfg, P);
     var ls = cfg.dup ? it.lines.concat(it.lines) : it.lines, t = ls.map(LQ.esc).join('<br>');
     return '<div class="lb" style="width:' + cfg.w + 'mm;height:' + cfg.h + 'mm"><div class="qc" style="width:' + P.boxW + 'mm">' +
       (cfg.num ? '<b class="no" style="height:' + STRIP + 'mm;line-height:' + STRIP + 'mm">' + it.no + '</b>' : '') + svg(it, cfg) + '</div>' +
@@ -121,5 +165,5 @@
     var pg = pageHTML([cells.join('')], cfg, PW);
     run(pg.html, pageCss(cfg, pg));
   }
-  LQ.label = { geo: geo, prep: prep, sheet: sheet, print: print, test: test, STRIP: STRIP };
+  LQ.label = { geo: geo, prep: prep, sheet: sheet, print: print, test: test, STRIP: STRIP, wantKind: wantKind, barFor: barFor, QZ: QZ };
 })();

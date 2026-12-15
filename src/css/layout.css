@@ -1,0 +1,65 @@
+/* Kerangka: rel kiri (desktop) / dock bawah (ponsel), kepala halaman, area gulir, kolom per layar. */
+.app { display: grid; grid-template-columns: var(--rail-w) minmax(0, 1fr); gap: var(--s-3); height: 100vh; height: 100dvh; padding: var(--s-3); }
+.rail { background: var(--surface); border-radius: var(--r-panel); padding: var(--s-5) var(--s-4) var(--s-4); display: flex; flex-direction: column; gap: var(--s-6); min-height: 0; overflow: auto; box-shadow: 0 0 0 1px var(--line); }
+.main { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.head { display: flex; align-items: flex-end; gap: var(--s-4) var(--s-6); flex-wrap: wrap; padding: var(--s-4) var(--gutter) var(--s-5); }
+.head__t { flex: 1 1 360px; min-width: 0; }
+.head h1 { font-size: clamp(44px, 5.4vw, 72px); }
+.head h1 .rv { display: block; overflow: hidden; padding-top: .06em; }
+.head h1 .rv > span { display: block; will-change: transform; }
+.head p { color: var(--tx-2); margin-top: var(--s-2); max-width: 56ch; }
+.head__act { display: flex; gap: var(--s-2); align-items: center; }
+.sumry { display: flex; gap: var(--s-2) var(--s-4); flex-wrap: wrap; align-items: center; font-size: var(--fs-sm); color: var(--tx-2); }
+.sumry b { color: var(--tx); font-weight: 700; }
+.sumry .sep { width: 4px; height: 4px; border-radius: 50%; background: var(--line-2); }
+.sumry .warn { color: var(--warn); font-weight: 700; }
+.scroll { flex: 1; min-height: 0; overflow: auto; padding: 0 var(--gutter) var(--s-8); scroll-behavior: auto; }
+.wrap { max-width: 1320px; margin: 0 auto; }
+.view { display: block; }
+
+/* kolom per layar (asimetris, bukan grid kartu sama rata) */
+.cols { display: grid; gap: var(--gap); align-items: start; }
+.cols--sku { grid-template-columns: minmax(340px, 410px) minmax(0, 1fr); }
+.cols--pv { grid-template-columns: minmax(0, 1fr) minmax(340px, 400px); }
+.sticky { position: sticky; top: 0; }
+
+/* tablet: rel jadi ikon saja */
+@media (max-width: 1099px) {
+  :root { --rail-w: 76px; }
+  .rail { align-items: center; padding-inline: var(--s-2); }
+  .brand__t, .nav__lbl, .nav__kbd, .rail__ft span, .printerchip__t { display: none !important; }
+  .brand { justify-content: center; }
+  .nav__item { justify-content: center; padding: 0; }
+  .nav__cnt { position: absolute; top: 4px; right: 6px; min-width: 18px; height: 18px; font-size: 11px; padding: 0 4px; }
+  .rail__ft { justify-content: center; }
+  .cols--sku, .cols--pv { grid-template-columns: minmax(0, 1fr); }
+  .cols--pv .colB.sticky, .sticky { position: static; }
+  .head h1 { font-size: clamp(40px, 8vw, 60px); }
+}
+/* ponsel: rel jadi dock bawah */
+@media (max-width: 767px) {
+  .app { display: block; padding: 0; height: 100dvh; }
+  .main { height: 100dvh; }
+  .head { padding: max(var(--s-4), env(safe-area-inset-top)) var(--gutter) var(--s-3); align-items: flex-start; gap: var(--s-3); }
+  .head h1 { font-size: 44px; }
+  .head p { font-size: var(--fs-sm); }
+  .head__act .btn--ghost-theme { display: inline-flex; }
+  .scroll { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+  .rail { position: fixed; left: var(--s-3); right: var(--s-3); bottom: max(var(--s-3), env(safe-area-inset-bottom)); z-index: 30; padding: var(--s-1); border-radius: var(--r-pill); flex-direction: row; gap: 0; overflow: visible; box-shadow: var(--shadow-pop); }
+  .brand, .rail__ft, .printerchip { display: none !important; }
+  .rail__end { display: contents; }
+  .cols { gap: var(--gap); }
+}
+@media (min-width: 768px) { .btn--ghost-theme { display: none !important; } }
+@media (max-width: 767px) {
+  .head { position: relative; }
+  .head .btn--ghost-theme { position: absolute; top: max(var(--s-4), env(safe-area-inset-top)); right: var(--gutter); }
+  .head h1 { padding-right: 56px; }
+  .pvbar .grow { display: none; }
+  .tr { grid-template-columns: 32px minmax(0, 1fr) auto var(--hit-sm); }
+  .tr .len { display: none; } .tr .st { grid-column: 2 / 4; grid-row: 2; padding-left: var(--s-2); } .tr .st:empty { display: none; }
+  .tr--hd:not(.tr--g) span:nth-child(3), .tr--hd:not(.tr--g) span:nth-child(5) { display: none; }
+  .tr--g { grid-template-columns: 40px minmax(0, 1fr) auto auto var(--hit-sm); } .tr--g .row { flex-wrap: wrap; }
+  .tr--g.tr--hd span:nth-child(3) { display: block; }
+  .lst-hd .inw { flex-basis: 100%; margin-left: 0; }
+}

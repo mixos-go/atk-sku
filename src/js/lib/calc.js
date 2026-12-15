@@ -6,12 +6,14 @@
     var C = Math.round(cfg.c), PW = C * cfg.w + (C - 1) * cfg.g, dpmm = cfg.dpi / 25.4, n = P ? P.items.length : 0, rows = Math.ceil(n / C);
     return { pw: PW, pwDots: Math.round(PW * dpmm), hDots: Math.round(cfg.h * dpmm), wDots: Math.round(cfg.w * dpmm), gDots: Math.round(cfg.g * dpmm),
       dpmm: dpmm, util: PW / cfg.maxw, over: PW > cfg.maxw, n: n, rows: rows, rollMm: rows * (cfg.h + cfg.gv),
-      minMod: P ? P.minMod : 0, modMm: P && P.minMod ? P.minMod / dpmm : 0 };
+      nQr: P ? P.nQr : 0, nBar: P ? P.nBar : 0, minMod: P ? P.minMod : 0, modMm: P && P.minMod ? P.minMod / dpmm : 0 };
   };
   LQ.calc.warnings = function (cfg, c, P) {
     var w = [];
     if (c.over) w.push({ l: 'bad', t: 'Lebar total ' + LQ.fmt(c.pw) + ' mm melewati lebar cetak maksimum ' + cfg.maxw + ' mm. Kurangi kolom, lebar, atau gap.' });
-    if (c.n && c.minMod < 3) w.push({ l: 'warn', t: 'QR hanya ' + c.minMod + ' titik per modul. Uji pindai dulu; tambah tinggi label atau matikan nomor urut.' });
+    if (P && P.fallback && P.fallback.length) w.push({ l: 'warn', t: P.fallback.length + ' SKU terlalu panjang untuk barcode batang di lebar label ini (No. ' + P.fallback.slice(0, 6).map(function (f) { return f.no; }).join(', ') + (P.fallback.length > 6 ? ', …' : '') + '), dicetak sebagai QR.' });
+    if (P && P.nBar && P.barMin === 1) w.push({ l: 'warn', t: 'Barcode batang memakai 1 titik per modul (batang sangat tipis). Uji pindai dengan pemindaimu sebelum cetak banyak.' });
+    if (c.n && c.nQr !== 0 && c.minMod && c.minMod < 3) w.push({ l: 'warn', t: 'QR hanya ' + c.minMod + ' titik per modul. Uji pindai dulu; tambah tinggi label atau matikan nomor urut.' });
     if (P && P.items.length && P.fs < 5.5) w.push({ l: 'warn', t: 'Teks SKU diperkecil sampai ' + LQ.fmt(P.fs, 2) + ' pt agar muat' + (P.cut ? ' dan sebagian SKU dipotong per huruf' : '') + '. Lebarkan label atau perkecil QR bila terlalu kecil.' });
     if (cfg.dpi !== 203) w.push({ l: 'warn', t: 'DA210 adalah 203 dpi. Ubah hanya jika printermu memang 300 dpi.' });
     return w;

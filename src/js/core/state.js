@@ -10,10 +10,12 @@
       ox: 0, oy: 0,              // koreksi geser kanan / bawah (mm)
       dpi: 203, mode: 'roll',    // resolusi TSC DA210, roll | a4
       maxw: 108,                 // lebar cetak maksimum kepala printer (mm)
+      code: 'mix',               // bentuk kode saat cetak: qr (semua QR) | bar (semua batang) | mix (per SKU)
       fmx: 8, num: true, dup: false, logo: 'ATK',
       meth: 'tspl', pgm: 'drv', rot: 0, dir: 1,        // cara ukuran kertas cetak (drv = ikut driver/dialog, css = dari @page), putar isi cetak (derajat)
       speed: 4, dens: 8, port: 9101          // speed/dens: TSPL; port: agen cetak lokal (agen-cetak.ps1)
     },
+    bar: {},                      // SKU -> true bila SKU itu dicetak sebagai barcode batang (mode mix)
     printers: [{ id: 'tsc', name: 'TSC DA210' }],
     printer: 'tsc',
     theme: 'dark'

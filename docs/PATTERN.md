@@ -1,3 +1,5 @@
+> Catatan 2.0.0: arah visual dan modul berubah total. Lihat `docs/ART-DIRECTION.md`. Bagian di bawah yang menyebut `app.css`/`palette.css`/OMS sudah tidak berlaku.
+
 # Pola desain Label QR SKU
 
 Untuk AI atau pengembang lain yang melanjutkan proyek ini. Bahasa desain sama dengan OMS (`oms-bundle-lite/oms-template`): gelap-terang, tiga lapis tebal-tipis, dock kapsul, satu kolom selebar ponsel. Hasil redesign dari `label_qr_sku_cetak.html`.
@@ -80,7 +82,7 @@ kelompok 2
 CTA (LQ.cta) : satu tombol utama (+ satu sekunder maksimal)
 ```
 
-Layar adalah fungsi `nama(el)` di `src/js/app.js` yang mengisi `el.innerHTML`; aksi memakai `data-act` dan registri `ACT`. Pembaruan kecil (kartu kalkulasi, status baris) mengganti `innerHTML` bagian itu saja, bukan seluruh layar, supaya fokus input tidak hilang.
+Layar adalah fungsi `nama(el)` di `src/js/screens/<nama>.js` yang mengisi `el.innerHTML`; aksi memakai `data-act` dan registri `ACT`. Pembaruan kecil (kartu kalkulasi, status baris) mengganti `innerHTML` bagian itu saja, bukan seluruh layar, supaya fokus input tidak hilang.
 
 ## 6. State dan rute
 
@@ -103,10 +105,10 @@ Bahasa Indonesia, kalimat pendek, kata kerja di depan ("Tempel", "Tambah ke daft
 
 ## 9. Menambah layar
 
-1. Tulis fungsi layar di `src/js/app.js`, daftarkan di `SCREENS`, `NAV`, `TITLES`.
-2. Pakai kelas dari `src/css/app.css`; pola baru ditambahkan di sana dengan token, dan dicatat di tabel katalog.
+1. Tulis fungsi layar di `src/js/screens/<nama>.js`, daftarkan di `SCREENS` (`app/boot.js`) dan `NAV`, `TITLES`, `ROUTES` (`app/shell.js`).
+2. Pakai kelas dari `src/css/components/*`; gaya khusus layar di `src/css/screens/<nama>.css`. Hanya token semantik dari `tokens.css`.
 3. Aksi lewat `data-act` + `ACT`; aksi merusak lewat `snap()` (toast Urungkan).
-4. Warna hanya dari token. `palette.css` mengisi nilai hangat dengan nama token OMS yang sama; `--brand` (#ED1E24) hanya untuk logo dan penanda nav aktif.
+4. Warna hanya dari token. `--brand` (#ED1E24) hanya untuk logo, kata sorot pada judul display, stempel/stiker. Merah bukan warna aksi dan tidak dipakai sebagai penanda nav.
 5. Jalankan `node scripts/build-single.mjs` dan uji di lebar 390 px dan 1280 px (gelap dan terang).
 
 ## 10. Jangan

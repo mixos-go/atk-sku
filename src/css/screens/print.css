@@ -1,0 +1,12 @@
+.pv-stage { display: grid; gap: var(--s-3); }
+.pv-stage .stage { padding: var(--s-4); }
+.pcard { display: grid; gap: var(--gap); align-content: start; }
+.status-hero { display: grid; gap: var(--s-3); justify-items: center; text-align: center; padding: var(--s-2) 0 var(--s-4); }
+.status-hero .scene { max-width: 300px; border-radius: var(--r-card); }
+.status-hero h3 { font-size: 40px; }
+.bigcount { display: flex; align-items: baseline; gap: var(--s-2); margin-bottom: var(--s-3); }
+.bigcount .display { font-size: 84px; } .bigcount span { color: var(--f-tx2); font-weight: 600; }
+.run-art .art-out { animation: feedOut 1.7s var(--ease-in-out) infinite; transform-box: fill-box; }
+@keyframes feedOut { 0% { transform: translateY(-6px); opacity: .0; } 15% { opacity: 1; } 70% { transform: translateY(42px); opacity: 1; } 100% { transform: translateY(46px); opacity: 0; } }
+.run-art .art-printer { animation: shake .5s linear infinite; transform-box: fill-box; }
+@keyframes shake { 0%,100% { transform: translateY(0); } 50% { transform: translateY(1.5px); } }

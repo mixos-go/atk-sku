@@ -6,7 +6,15 @@
   var Q = 1;
   function enc(s) { return new TextEncoder().encode(s); }
   function canvas(W, H) { var cv = document.createElement('canvas'); cv.width = W; cv.height = H; var x = cv.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, W, H); x.fillStyle = '#000'; var d = LQ.S.cfg.dpi / 25.4; x.translate(Math.round(LQ.S.cfg.ox * d), Math.round(LQ.S.cfg.oy * d)); return { cv: cv, x: x }; }
+  /* label barcode batang: teks SKU di tengah zona atas, batang Code 128 per modul (bilangan bulat dot) di bawah */
+  function barLabel(x, it, P, cfg, x0, H) {
+    var b = it.b, g = b.g, m = b.e.mods, i = 0, j, fp = P.barFs / 72 * cfg.dpi;
+    x.fillStyle = '#000'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = 'bold ' + fp + 'px Arial, Helvetica, sans-serif';
+    x.fillText(it.sku, x0 + g.W / 2, g.top / 2);
+    while (i < m.length) { if (m[i] === '1') { j = i; while (j < m.length && m[j] === '1') j++; x.fillRect(x0 + g.x + i * g.mod, g.top, (j - i) * g.mod, g.bh); i = j; } else i++; }
+  }
   function label(x, it, P, cfg, x0, H, d) {
+    if (it.kind === 'bar') { barLabel(x, it, P, cfg, x0, H); return; }
     var pad = Math.round(d), mod = it.g.mod, side = (it.q.n + 2) * mod, boxW = Math.round(P.boxW * d), strip = cfg.num ? Math.round(LQ.label.STRIP * d) : 0;
     var y0 = Math.round((H - strip - side) / 2), qx = x0 + pad + Math.round((boxW - side) / 2), qy = y0 + strip, q = it.q, L = q.logo, i, j;
     x.fillStyle = '#000'; x.textAlign = 'center'; x.textBaseline = 'middle';

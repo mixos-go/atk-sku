@@ -1,0 +1,5 @@
+.cols--sku .feature .ta-w { margin-bottom: var(--s-3); }
+.cols--sku .composer-actions { display: flex; gap: var(--s-2); margin-top: var(--s-3); }
+#issues:empty { display: none; }
+#issues .note { margin-bottom: var(--s-3); }
+.empty .stage { background: none; padding: 0; overflow: visible; }

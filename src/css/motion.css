@@ -1,0 +1,6 @@
+/* Aturan gerak global. Hanya transform/opacity. Kurva pegas ada di motion.generated.css. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+  .run-art .art-out, .run-art .art-printer, .bar.is-busy i { animation: none !important; }
+  .bar.is-busy i { width: 100%; opacity: .5; }
+}

@@ -1,0 +1,31 @@
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+html { -webkit-text-size-adjust: 100%; }
+body { background: var(--canvas); color: var(--tx); font: 400 var(--fs-base)/1.5 var(--font-body); font-feature-settings: "tnum" 0; -webkit-font-smoothing: antialiased; overflow: hidden; }
+h1, h2, h3, h4, p { margin: 0; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: 0; padding: 0; }
+button:disabled { cursor: not-allowed; }
+a { color: inherit; }
+code { font: 500 .92em var(--font-mono); background: var(--sunken); padding: 1px 6px; border-radius: var(--r-chip); }
+pre { margin: 0; }
+svg.i { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+svg.i-sm { width: 16px; height: 16px; }
+.num { font-variant-numeric: tabular-nums; font-feature-settings: "tnum"; }
+.mut { color: var(--tx-2); } .sm { font-size: var(--fs-sm); } .grow { flex: 1; min-width: 0; }
+.row { display: flex; align-items: center; gap: var(--s-3); } .row.sp { justify-content: space-between; }
+.stack { display: grid; gap: var(--gap); align-content: start; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: var(--r-chip); }
+.feature :focus-visible { outline-color: var(--f-tx); }
+::selection { background: var(--sel); color: var(--tx); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* judul display (Ordura): hanya untuk judul layar, angka besar, pernyataan */
+.display { font-family: var(--font-display); font-weight: 400; text-transform: uppercase; line-height: .92; letter-spacing: .005em; }
+.display em { font-style: normal; color: var(--brand); }
+.eyebrow { font: 700 11px/1 var(--font-body); letter-spacing: .1em; text-transform: uppercase; color: var(--tx-2); }
+.hint { font-size: var(--fs-xs); color: var(--tx-2); margin-top: var(--s-2); }
+.feature .hint, .feature .mut { color: var(--f-tx2); }
+.link { color: inherit; text-decoration: underline; text-underline-offset: 3px; font-weight: 600; display: inline-flex; gap: 6px; align-items: center; }
+/* scrollbar tenang */
+* { scrollbar-width: thin; scrollbar-color: var(--line-2) transparent; }

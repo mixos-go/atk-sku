@@ -1,7 +1,7 @@
 {
   "name": "atk-sku-qr",
   "productName": "ATK-sku (QR)",
-  "version": "1.2.0",
+  "version": "2.1.0",
   "description": "Pembuat dan pencetak label QR SKU untuk TSC DA210",
   "author": "Mixosgo",
   "main": "electron/main.js",
@@ -9,6 +9,8 @@
     "postinstall": "node scripts/verify-electron.mjs",
     "repair-electron": "node scripts/repair-electron.mjs",
     "start": "electron .",
+    "art": "node scripts/gen-art.mjs && node scripts/gen-motion.mjs",
+    "build:web": "node scripts/build-single.mjs",
     "dist": "electron-builder --win",
     "release": "electron-builder --win --publish always"
   },

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id" data-theme="dark">
+<html lang="id" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -8,11 +8,24 @@
 <script>/* tema awal sebelum render, supaya tidak berkedip */
 (function(){var t;try{t=(JSON.parse(localStorage.getItem('lq.v1')||'{}')).theme}catch(e){}
 if(!t)t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.setAttribute('data-theme',t)})();</script>
+<link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/tokens.css">
-<link rel="stylesheet" href="css/palette.css">
-<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/motion.generated.css">
+<link rel="stylesheet" href="css/shapes.generated.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/components/nav.css">
+<link rel="stylesheet" href="css/components/button.css">
+<link rel="stylesheet" href="css/components/field.css">
+<link rel="stylesheet" href="css/components/panel.css">
+<link rel="stylesheet" href="css/components/list.css">
+<link rel="stylesheet" href="css/components/status.css">
+<link rel="stylesheet" href="css/screens/sku.css">
+<link rel="stylesheet" href="css/screens/print.css">
+<link rel="stylesheet" href="css/screens/settings.css">
+<link rel="stylesheet" href="css/screens/guide.css">
+<link rel="stylesheet" href="css/motion.css">
 <link rel="stylesheet" href="css/label.css">
-<style id="pg"></style>
 </head>
 <body>
 <div class="app" id="app"></div>
@@ -22,11 +35,23 @@ if(!t)t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';docum
 <script src="js/core/state.js"></script>
 <script src="js/core/toast.js"></script>
 <script src="js/lib/qr.js"></script>
+<script src="js/lib/code128.js"></script>
 <script src="js/lib/label.js"></script>
 <script src="js/lib/tspl.js"></script>
 <script src="js/lib/agent.js"></script>
 <script src="js/lib/calc.js"></script>
 <script src="js/lib/xlsx.js"></script>
-<script src="js/app.js"></script>
+<script src="js/motion/curves.generated.js"></script>
+<script src="js/motion/motion.js"></script>
+<script src="js/ui/art.generated.js"></script>
+<script src="js/ui/icons.js"></script>
+<script src="js/app/state.js"></script>
+<script src="js/app/shell.js"></script>
+<script src="js/screens/sku.js"></script>
+<script src="js/screens/print.js"></script>
+<script src="js/screens/settings.js"></script>
+<script src="js/screens/guide.js"></script>
+<script src="js/app/actions.js"></script>
+<script src="js/app/boot.js"></script>
 </body>
 </html>

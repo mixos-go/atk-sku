@@ -1,106 +1,72 @@
-/* GENERATED oleh scripts/build.mjs dari packages/tokens/tokens.json. Jangan diedit manual. */
+/* Token desain ATK-sku. Dua lapis: nilai mentah (--raw-*) lalu peran semantik. Komponen hanya memakai peran semantik.
+   Palet "kertas termal + tinta + merah sinyal": hangat, tenang, bersih. Merah (#ED1E24, dari logo) TIDAK dipakai sebagai warna aksi. */
 :root {
-  --font: "Plus Jakarta Sans", "Noto Sans Arabic", "Noto Sans SC", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --panel: #14171D;
-  --panel-tx: #E9EDF2;
-  --panel-mut: #9AA5B1;
-  --perf-up: #5FD3A0;
-  --perf-flat: #F2B35E;
-  --perf-down: #F2788C;
-  --paper: #FFFFFF;
-  --ink: #111418;
-  --elev-flat: 0 0 0 1px var(--ring);
-  --elev-raised: inset 0 1px 0 var(--hi), inset 0 0 0 1px var(--ring);
-  --elev-btn: inset 0 1px 0 var(--btn-hi), inset 0 0 0 1px var(--ring);
-  --elev-well: inset 0 1px 2px var(--well-in);
-  --elev-dock: inset 0 1px 0 var(--hi), inset 0 0 0 1px var(--ring);
-  --elev-pop: 0 0 0 1px var(--ring), 0 14px 28px -10px rgba(0,0,0,.55);
-  --elev-knob: inset 0 1px 0 rgba(255,255,255,.8), 0 1px 2px rgba(0,0,0,.35);
-  --r-chip: 12px;
-  --r-btn: 12px;
-  --r-icon: 12px;
-  --r-tile: 16px;
-  --r-card: 16px;
-  --r-panel: 24px;
-  --r-pill: 999px;
-}
+  /* mentah */
+  --raw-ink-950: #14100E; --raw-ink-900: #1D1815; --raw-ink-800: #2A2320; --raw-ink-600: #5A4F49; --raw-ink-400: #8F847C;
+  --raw-paper-50: #FBF8F1; --raw-paper-100: #F3EEE3; --raw-paper-200: #E7E0D1; --raw-paper-300: #D6CDBA;
+  --raw-red: #ED1E24; --raw-red-700: #A50F15; --raw-blush-200: #FBD3CE; --raw-blush-300: #F6B3AB;
+  --raw-kraft-300: #F1D6AE; --raw-kraft-500: #E0A862; --raw-kraft-700: #7A4E15;
+  --raw-green-700: #1F6F5C; --raw-green-200: #CFE6DA; --raw-green-400: #5DAE94;
 
-:root {
-  color-scheme: dark;
-  --bg: #0D0F12;
-  --s1: #15181D;
-  --s2: #1D2128;
-  --line: #262B33;
-  --tx: #E9EDF2;
-  --mut: #8B95A3;
-  --ac: #8FA8FF;
-  --acd: #1F2848;
-  --ok: #5FD3A0;
-  --warn: #F2B35E;
-  --bad: #F2788C;
-  --cy: #7CC6E8;
-  --on-ac: #FFFFFF;
-  --bad-bg: #3A1A22;
-  --warn-bg: #3A2D16;
-  --hi: rgba(255,255,255,.09);
-  --lo: rgba(0,0,0,.6);
-  --sh: rgba(0,0,0,.35);
-  --ring: rgba(255,255,255,.06);
-  --well: #0B0D10;
-  --well-in: rgba(0,0,0,.7);
-  --btn-hi: rgba(255,255,255,.4);
-  --off: #323A46;
-  --dock-pill: #0D0F12;
-  --dock-ring: #2A2F38;
-  --ch-sp: #8FA8FF;
-  --ch-tt: #8EA4ED;
-  --ch-lz: #8DA1DC;
-  --ch-bb: #8D9ECD;
-  --ch-wb: #8C9BC2;
-  --raise: linear-gradient(#262B34, #1D2128);
-  --btn-g: linear-gradient(#4A64E3, #3652D0);
-  --sw-g: linear-gradient(#4A64E3, #3652D0);
-  --sw-off: linear-gradient(#343B47, #2A313B);
-  --knob: linear-gradient(#F2F4F8, #CBD1DB);
-  --dock-bg: linear-gradient(#242933, #1A1E26);
-}
+  /* tipografi */
+  --font-display: "Ordura", "Arial Narrow", Impact, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  --fs-xs: 12px; --fs-sm: 13px; --fs-base: 14px; --fs-md: 16px; --fs-lg: 20px;
 
-html[data-theme=light] {
+  /* spasi base-4: skala, lalu variasi terpisah untuk gutter, gap, padding */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 20px; --s-6: 24px; --s-8: 32px; --s-10: 40px; --s-12: 48px; --s-16: 64px;
+  --gutter: 20px;          /* tepi halaman */
+  --gap: 16px;             /* antar panel */
+  --pad: 20px;             /* isi panel */
+  --rail-w: 244px;
+
+  /* bentuk */
+  --r-panel: 32px; --r-card: 20px; --r-control: 12px; --r-chip: 8px; --r-pill: 999px;
+
+  /* ukuran sentuh */
+  --hit: 44px; --hit-sm: 36px;
+}
+@media (max-width: 767px) { :root { --gutter: 16px; --gap: 12px; --pad: 16px; --r-panel: 24px; } }
+
+/* ===== tema terang (bawaan semantik) ===== */
+:root, :root[data-theme="light"] {
   color-scheme: light;
-  --bg: #F2F4F8;
-  --s1: #FFFFFF;
-  --s2: #E8ECF2;
-  --line: #DDE2EA;
-  --tx: #12161C;
-  --mut: #5B6574;
-  --ac: #3A55D6;
-  --acd: #E3E9FF;
-  --ok: #047857;
-  --warn: #B45309;
-  --bad: #BE123C;
-  --cy: #0E7490;
-  --on-ac: #FFFFFF;
-  --bad-bg: #FDE7EC;
-  --warn-bg: #FEF0D5;
-  --hi: rgba(255,255,255,.95);
-  --lo: rgba(16,24,40,.12);
-  --sh: rgba(16,24,40,.14);
-  --ring: rgba(16,24,40,.07);
-  --well: #E3E8EF;
-  --well-in: rgba(16,24,40,.2);
-  --btn-hi: rgba(255,255,255,.35);
-  --off: #D3D9E4;
-  --dock-pill: #E3E8EF;
-  --dock-ring: #E8ECF2;
-  --ch-sp: #3A55D6;
-  --ch-tt: #4158C2;
-  --ch-lz: #475BB1;
-  --ch-bb: #4C5EA1;
-  --ch-wb: #506095;
-  --raise: linear-gradient(#FFFFFF, #EDF0F5);
-  --btn-g: linear-gradient(#4A64E3, #3652D0);
-  --sw-g: linear-gradient(#4A64E3, #3652D0);
-  --sw-off: linear-gradient(#D6DCE6, #C6CDDA);
-  --knob: linear-gradient(#FFFFFF, #F0F3F8);
-  --dock-bg: linear-gradient(#FFFFFF, #EDF0F5);
+  --canvas: var(--raw-paper-100); --surface: var(--raw-paper-50); --surface-2: #FFFFFF; --sunken: var(--raw-paper-200);
+  --tx: var(--raw-ink-950); --tx-2: var(--raw-ink-600); --tx-3: #6B605A;
+  --line: rgba(20,16,14,.14); --line-2: rgba(20,16,14,.28);
+  --action: var(--raw-ink-950); --on-action: var(--raw-paper-50); --action-hover: var(--raw-ink-800);
+  --sel: var(--raw-kraft-300); --sel-tx: var(--raw-kraft-700);
+  --ok: var(--raw-green-700); --ok-bg: var(--raw-green-200);
+  --warn: var(--raw-kraft-700); --warn-bg: #F7E6C8;
+  --bad: var(--raw-red-700); --bad-bg: var(--raw-blush-200);
+  --brand: var(--raw-red); --focus: var(--raw-ink-950);
+  /* panel fitur (blok kontras) */
+  --f-bg: var(--raw-ink-950); --f-tx: var(--raw-paper-50); --f-tx2: #C9BFB3; --f-field: var(--raw-ink-800); --f-line: rgba(251,248,241,.18);
+  --f-action: var(--raw-paper-50); --f-on-action: var(--raw-ink-950); --f-action-hover: #FFFFFF;
+  /* panggung warna */
+  --stage-blush: var(--raw-blush-200); --stage-kraft: var(--raw-kraft-300); --stage-green: var(--raw-green-200);
+  /* seni */
+  --a-ink: #14100E; --a-ink2: #2A2320; --a-paper: #FBF8F1; --a-paper2: #E7E0D1; --a-red: #ED1E24; --a-blush: #FBD3CE;
+  --a-kraft: #E0A862; --a-kraft2: #F1D6AE; --a-green: #1F6F5C; --a-green2: #CFE6DA; --a-mute: #8F847C; --a-white: #FFFFFF;
+  --shadow-pop: 0 12px 32px -12px rgba(20,16,14,.35), 0 0 0 1px var(--line);
+}
+/* ===== tema gelap ===== */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --canvas: var(--raw-ink-950); --surface: var(--raw-ink-900); --surface-2: var(--raw-ink-800); --sunken: #120E0C;
+  --tx: var(--raw-paper-50); --tx-2: #B9AEA4; --tx-3: #8F847C;
+  --line: rgba(251,248,241,.14); --line-2: rgba(251,248,241,.3);
+  --action: var(--raw-paper-50); --on-action: var(--raw-ink-950); --action-hover: #FFFFFF;
+  --sel: #3A2B1A; --sel-tx: var(--raw-kraft-500);
+  --ok: var(--raw-green-400); --ok-bg: #17332B;
+  --warn: var(--raw-kraft-500); --warn-bg: #3A2B1A;
+  --bad: #FF8F89; --bad-bg: #3B1E1C;
+  --focus: var(--raw-paper-50);
+  --f-bg: var(--raw-paper-50); --f-tx: var(--raw-ink-950); --f-tx2: var(--raw-ink-600); --f-field: var(--raw-paper-200); --f-line: rgba(20,16,14,.2);
+  --f-action: var(--raw-ink-950); --f-on-action: var(--raw-paper-50); --f-action-hover: var(--raw-ink-800);
+  --stage-blush: #3B2321; --stage-kraft: #3A2B1A; --stage-green: #17332B;
+  --a-ink: #0B0807; --a-ink2: #2A2320; --a-paper: #FBF8F1; --a-paper2: #D6CDBA; --a-blush: #3B2321; --a-kraft: #E0A862; --a-kraft2: #6B4A1F;
+  --a-green: #5DAE94; --a-green2: #17332B; --a-mute: #8F847C;
+  --shadow-pop: 0 16px 36px -12px rgba(0,0,0,.7), 0 0 0 1px var(--line);
 }

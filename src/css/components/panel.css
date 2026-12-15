@@ -1,0 +1,51 @@
+/* Panel: permukaan kerja yang tenang. .feature = blok kontras (tinta di terang, kertas di gelap) dengan ekor bicara hanya di sini. */
+.panel { background: var(--surface); border-radius: var(--r-panel); padding: var(--pad); box-shadow: 0 0 0 1px var(--line); min-width: 0; }
+.panel--flat { background: transparent; box-shadow: none; padding: 0; }
+.panel__hd { display: flex; align-items: center; gap: var(--s-3); margin-bottom: var(--s-4); min-height: var(--hit-sm); }
+.panel__hd h2, .panel__hd h3 { font: 800 var(--fs-md)/1.2 var(--font-body); letter-spacing: -.01em; }
+.panel__hd .ico { width: 36px; height: 36px; border-radius: 12px; background: var(--sunken); display: grid; place-items: center; flex: none; }
+.feature { position: relative; background: var(--f-bg); color: var(--f-tx); border-radius: var(--r-panel); padding: var(--pad); min-width: 0; box-shadow: none; }
+.feature .panel__hd .ico { background: var(--f-field); }
+.feature--tail::after { content: ""; position: absolute; left: 44px; bottom: -22px; width: 40px; height: 28px; background: var(--f-bg); -webkit-mask: var(--mask-tail) center/100% 100% no-repeat; mask: var(--mask-tail) center/100% 100% no-repeat; pointer-events: none; }
+@media (min-width: 1100px) { .feature--tail-r::after { left: auto; bottom: auto; right: -22px; top: 44px; width: 28px; height: 40px; transform: rotate(-90deg) scaleX(-1); transform-origin: center; } }
+.feature--tail { margin-bottom: 18px; } @media (min-width: 1100px) { .feature--tail-r { margin-bottom: 0; } }
+/* panggung warna dengan adegan */
+.stage { position: relative; border-radius: var(--r-panel); background: var(--stage, var(--stage-blush)); padding: var(--pad); overflow: hidden; min-width: 0; }
+.stage--kraft { --stage: var(--stage-kraft); } .stage--green { --stage: var(--stage-green); }
+.scene { display: block; width: 100%; height: auto; }
+.scene .art-layer { will-change: transform; }
+.empty { display: grid; justify-items: center; text-align: center; gap: var(--s-3); padding: var(--s-6) var(--s-4) var(--s-8); }
+.empty .scene { max-width: 380px; }
+.empty h2 { font-size: clamp(36px, 4.6vw, 56px); }
+.empty p { color: var(--tx-2); max-width: 40ch; }
+.empty .row { margin-top: var(--s-2); flex-wrap: wrap; justify-content: center; }
+/* kartu label pratinjau */
+.paper { background: var(--a-paper); border-radius: var(--r-card); padding: var(--s-5); overflow: auto; box-shadow: 0 0 0 1px var(--line); min-height: 160px; display: flex; }
+.paper > div { margin: auto; }
+.paper.stale { opacity: .45; filter: grayscale(.6); transition: opacity var(--dur-slow); }
+.pvbar { display: flex; align-items: center; gap: var(--s-3); flex-wrap: wrap; margin-bottom: var(--s-3); font-size: var(--fs-sm); color: var(--tx-2); }
+.zoom { display: flex; align-items: center; gap: var(--s-1); } .zoom b { min-width: 48px; text-align: center; color: var(--tx); }
+.kv { display: flex; justify-content: space-between; gap: var(--s-4); padding: var(--s-2) 0; border-top: 1px solid var(--line); font-size: var(--fs-sm); }
+.kv:first-child { border-top: 0; } .kv b { font-weight: 600; text-align: right; }
+.feature .kv { border-color: var(--f-line); }
+.bar { height: 8px; border-radius: 4px; background: var(--sunken); overflow: hidden; margin-top: var(--s-3); }
+.bar i { display: block; height: 100%; width: 0; background: var(--action); border-radius: 4px; transition: width var(--dur-slow) var(--ease-out); }
+.bar.is-low i { background: var(--warn); } .bar.is-bad i { background: var(--bad); } .bar.is-ok i { background: var(--ok); }
+.feature .bar { background: var(--f-field); } .feature .bar i { background: var(--f-tx); }
+.bar.is-busy i { width: 38%; animation: barRun 1.1s var(--ease-in-out) infinite; }
+@keyframes barRun { from { transform: translateX(-100%); } to { transform: translateX(270%); } }
+.item { display: flex; align-items: center; gap: var(--s-4); padding: var(--s-3) 0; border-top: 1px solid var(--line); }
+.item:first-child { border-top: 0; } .item .t { font-weight: 700; }
+.feature .item { border-color: var(--f-line); }
+details.acc > summary { display: flex; align-items: center; gap: var(--s-3); cursor: pointer; font-weight: 700; list-style: none; min-height: var(--hit); }
+details.acc > summary::-webkit-details-marker { display: none; }
+details.acc > summary svg:last-child { transition: transform var(--dur-base) var(--ease-out); } details.acc[open] > summary svg:last-child { transform: rotate(180deg); }
+.code { font: 500 12px/1.6 var(--font-mono); background: var(--sunken); padding: var(--s-3) var(--s-4); border-radius: var(--r-control); overflow: auto; max-height: 220px; }
+/* aset tenang di area kosong: garis tipis, warna redup */
+.quiet { display: grid; gap: var(--s-3); padding: var(--s-4) var(--s-5); border-radius: var(--r-card); background: var(--sunken); }
+.quiet__svg { display: block; width: 100%; height: auto; max-height: 96px; }
+.quiet__t { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s-3); font-size: var(--fs-sm); color: var(--tx-2); }
+.quiet__t b { color: var(--tx); font-size: var(--fs-md); }
+.quiet__cap { display: grid; grid-template-columns: repeat(3, 1fr); margin: 0; padding: 0; list-style: none; font: 700 11px/1 var(--font-body); letter-spacing: .08em; text-transform: uppercase; color: var(--tx-2); text-align: center; }
+.quiet--flow { margin-top: var(--gap); }
+@media (max-width: 767px) { .quiet--flow { display: none; } }
